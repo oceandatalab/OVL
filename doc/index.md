@@ -16,6 +16,10 @@ The three tools:
 | **[SEAScope](seascope/index.md)** | The standalone 3D visualisation and analysis application, with an optional Python interface for interaction and quantitative analyses from Python command line or notebook.|
 | **[SEAShot](seashot/index.md)** | The tool for capturing, previewing and sharing stories/cases studies from visuals on the OVL portal. |
 
+The OVL portal also runs as **[other instances](instances/index.md)** dedicated to a
+mission or a community, such as the [AVISO-CALVAL portal](instances/aviso-calval.md)
+for the SWOT and CFOSAT missions.
+
 
 ## Asking a question, reporting a bug or suggesting improvements
 
@@ -33,5 +37,6 @@ You can also reach us at <https://www.oceandatalab.com>.
 - OVL portal: <https://ovl.oceandatalab.com>
 - SEAScope: <https://seascope.oceandatalab.com>
 - SEAShot: <https://seashot.odl.bzh>
+- AVISO-CALVAL portal: <https://aviso-calval.oceandatalab.com>
 - Contact: <https://www.oceandatalab.com>
 

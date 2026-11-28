@@ -87,6 +87,11 @@ project:
           title: Creating a seashot
         - file: doc/seashot/manage-seashots.md
           title: Manage and share your seashots
+    - file: doc/instances/index.md
+      title: Other OVL instances
+      children:
+        - file: doc/instances/aviso-calval.md
+          title: AVISO-CALVAL portal
 
 site:
   template: book-theme

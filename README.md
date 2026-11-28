@@ -18,6 +18,7 @@ jump straight to a chapter:
 | **[OVL portal](doc/ovl/index.md)** | The web portal for discovering and jointly handling co-located Earth observation datasets in your browser. |
 | **[SEAScope](doc/seascope/index.md)** | The standalone 3D visualisation and analysis application, with an optional Python interface for quantitative analyses and scripted interactions. |
 | **[SEAShot](doc/seashot/index.md)** | The tool for capturing, previewing and sharing stories and test cases from the OVL portal. |
+| **[Other OVL instances](doc/instances/index.md)** | Other portals running the OVL viewer, such as the AVISO-CALVAL portal for the SWOT and CFOSAT missions. |
 
 ## What is in this repository
 
