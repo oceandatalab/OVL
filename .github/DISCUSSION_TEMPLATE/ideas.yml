@@ -1,0 +1,35 @@
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are for thinking out loud. Once an idea has taken shape, we turn
+        it into an issue ourselves — you do not have to open one.
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool?
+      options:
+        - OVL portal
+        - SEAScope
+        - SEAShot
+        - The manual
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you do?
+      description: The science or the workflow behind the idea, which often
+        matters more than the feature itself.

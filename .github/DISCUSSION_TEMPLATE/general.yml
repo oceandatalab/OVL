@@ -1,0 +1,15 @@
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anything that is not a question, an idea or something you want to show.
+        For a question, use **Q&A** instead — answers there are easier to find
+        again.
+
+  - type: textarea
+    id: message
+    attributes:
+      label: What would you like to talk about?
+    validations:
+      required: true

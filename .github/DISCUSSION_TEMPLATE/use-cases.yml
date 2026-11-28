@@ -1,0 +1,50 @@
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you used the tools for — a figure, an animation, a
+        notebook, a study, a class you taught. Screenshots and short videos are
+        very welcome, and other people reuse what you describe here.
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool did you use?
+      options:
+        - OVL portal
+        - SEAScope
+        - SEAShot
+        - Several of them
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did
+      description: The question you were after, and what came out of it. Drag
+        images or videos straight into this box.
+    validations:
+      required: true
+
+  - type: textarea
+    id: how
+    attributes:
+      label: How you did it
+      description: The datasets, the region and the period, and anything that
+        would help someone reproduce it.
+
+  - type: textarea
+    id: obstacles
+    attributes:
+      label: What got in the way
+      description: Anything that was harder than it should have been. This is
+        how we learn what to improve.
+
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: A paper, a notebook, a SEAShot story or a dataset, if there is one.

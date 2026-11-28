@@ -1,0 +1,39 @@
+title: "[Q&A] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [manual](https://oceandatalab.github.io/OVL/) may already answer
+        this — its search box is the fastest way to find out.
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool?
+      options:
+        - OVL portal
+        - SEAScope
+        - SEAShot
+        - The manual
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and where are you stuck?
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have tried already
+
+  - type: input
+    id: context
+    attributes:
+      label: Version, system or browser

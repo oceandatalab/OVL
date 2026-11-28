@@ -29,11 +29,26 @@ jump straight to a chapter:
 | `myst.yml` | Configuration and table of contents for the published site. |
 
 
-## Asking a question or reporting a bug
+## Asking a question, sharing an idea, reporting a bug
 
-Open an [issue](https://github.com/oceandatalab/OVL/issues) — for questions about
-using the tools as well as for bugs. When reporting a bug, please say which tool
-you were using, what you expected, and what happened instead.
+Come and talk to us — [**Discussions**](https://github.com/oceandatalab/OVL/discussions)
+is for conversations, [**Issues**](https://github.com/oceandatalab/OVL/issues) is
+for things we should track and close.
+
+| You want to… | Go to |
+| --- | --- |
+| Ask how to do something | [Discussions → Q&A](https://github.com/oceandatalab/OVL/discussions/categories/q-a), or a [Question issue](https://github.com/oceandatalab/OVL/issues/new/choose) |
+| Float an idea | [Discussions → Ideas](https://github.com/oceandatalab/OVL/discussions/categories/ideas) |
+| Show what you used the tools for | [Discussions → Use cases](https://github.com/oceandatalab/OVL/discussions/categories/use-cases) |
+| Report something that does not work | [Issues → Bug report](https://github.com/oceandatalab/OVL/issues/new/choose) |
+| Tell us how a tool worked for you | [Discussions → Feedback](https://github.com/oceandatalab/OVL/discussions/categories/feedback), or a [Feedback issue](https://github.com/oceandatalab/OVL/issues/new/choose) |
+| Ask for a feature | [Issues → Feature request](https://github.com/oceandatalab/OVL/issues/new/choose) |
+
+Whatever you open, please say which tool you were using. If you are not sure
+where a post belongs, start a discussion — we move threads to issues ourselves.
+
+[Where to post what](.github/CONTRIBUTING.md) has the details, and everyone here
+is expected to follow the [code of conduct](.github/CODE_OF_CONDUCT.md).
 
 You can also reach us at <https://www.oceandatalab.com>.
 

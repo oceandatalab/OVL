@@ -1,16 +1,19 @@
-name: Label issues by tool
+name: Label issues and discussions by tool
 
-# The issue templates apply the type label (bug, enhancement, question,
-# feedback) on their own, but a form dropdown cannot apply a label: GitHub only
-# supports the static list declared in the template. This reads the answer to
-# "Which tool?" and adds the matching label.
+# The issue and discussion templates apply the type label (bug, enhancement,
+# question, feedback) on their own, but a form dropdown cannot apply a label:
+# GitHub only supports the static list declared in the template. This reads the
+# answer to "Which tool?" and adds the matching label.
 
 on:
   issues:
     types: [opened, edited]
+  discussion:
+    types: [created, edited]
 
 permissions:
   issues: write
+  discussions: write
 
 jobs:
   label:
@@ -24,11 +27,19 @@ jobs:
               'SEAScope': 'SEAScope',
               'SEAShot': 'SEAShot',
               'The manual': 'documentation',
-              // "Other" is deliberately absent: no tool label, triage by hand.
+              // "Other" and "Several of them" are deliberately absent: no tool
+              // label, triage by hand.
             };
 
-            const body = context.payload.issue.body || '';
-            const match = body.match(/###\s*Which tool\?\s*\r?\n+\s*([^\r\n]+)/i);
+            const target = context.payload.issue || context.payload.discussion;
+            if (!target) {
+              core.info('Neither an issue nor a discussion, nothing to do.');
+              return;
+            }
+
+            const body = target.body || '';
+            const match = body.match(
+              /###\s*Which tool(?: did you use)?\?\s*\r?\n+\s*([^\r\n]+)/i);
             if (!match) {
               core.info('No "Which tool?" answer found, nothing to do.');
               return;
@@ -41,16 +52,44 @@ jobs:
               return;
             }
 
-            const current = context.payload.issue.labels.map(l => l.name);
+            const current = (target.labels || []).map(l => l.name);
             if (current.includes(label)) {
               core.info(`Already labelled "${label}".`);
               return;
             }
 
-            await github.rest.issues.addLabels({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.payload.issue.number,
-              labels: [label],
-            });
+            if (context.payload.issue) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: target.number,
+                labels: [label],
+              });
+            } else {
+              // The REST API cannot label a discussion, only GraphQL can, and
+              // it works on node ids rather than on label names.
+              const { repository } = await github.graphql(`
+                query($owner: String!, $repo: String!, $label: String!) {
+                  repository(owner: $owner, name: $repo) {
+                    label(name: $label) { id }
+                  }
+                }`, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                label,
+              });
+              if (!repository.label) {
+                core.info(`The repository has no "${label}" label.`);
+                return;
+              }
+              await github.graphql(`
+                mutation($labelable: ID!, $labels: [ID!]!) {
+                  addLabelsToLabelable(
+                    input: { labelableId: $labelable, labelIds: $labels }
+                  ) { clientMutationId }
+                }`, {
+                labelable: target.node_id,
+                labels: [repository.label.id],
+              });
+            }
             core.info(`Added "${label}".`);
