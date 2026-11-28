@@ -7,8 +7,9 @@ products, distributed on [AVISO+](https://www.aviso.altimetry.fr) for most of th
 alongside the satellite, model and in-situ data available on the OVL portal,
 so they can be compared with each other on the same map.
 
-The integration of the AVISO products in the portal is funded by CNES. SWOT
-data are provided by CNES and
+The integration in the portal of the AVISO products, and of the other
+products that are not available on the original OVL portal, is funded by CNES.
+SWOT data are provided by CNES and
 [available on AVISO+](https://www.aviso.altimetry.fr/en/missions/current-missions/swot/access-to-data.html).
 
 ## Same tools as the OVL portal
